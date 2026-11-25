@@ -1098,6 +1098,10 @@
       };
     }
     function bindManagedProjectCovers() {
+      const staticSplashCovers = {
+        laporhub: './images/laporhub-splash.png',
+        trashgo: './images/trashgo-splash.png'
+      };
       Object.values(MANAGED_PROJECTS).forEach((project) => {
         const key = getManagedCaseKey(project);
         if (!key) return;
@@ -1113,9 +1117,10 @@
         const uniqueSplashScreens = [...new Set(splashScreens)];
         if (!uniqueSplashScreens.length) return;
 
+        const staticSplashCover = staticSplashCovers[key];
         let currentIndex = 0;
-        cover.src = uniqueSplashScreens[currentIndex];
-        if (uniqueSplashScreens.length > 1) {
+        cover.src = staticSplashCover || uniqueSplashScreens[currentIndex];
+        if (!staticSplashCover && uniqueSplashScreens.length > 1) {
           window.setInterval(() => {
             currentIndex = (currentIndex + 1) % uniqueSplashScreens.length;
             cover.src = uniqueSplashScreens[currentIndex];
