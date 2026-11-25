@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <!-- Gradasi Palet Website: Accent Soft ke Accent dan Text Soft -->
+    <linearGradient id="ikfinaLeafGrad" x1="55" y1="55" x2="185" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7FA17F"/>
+      <stop offset="50%" stop-color="#2F5D4A"/>
+      <stop offset="100%" stop-color="#4A5A52"/>
+    </linearGradient>
+
+    <!-- Gradasi Monogram Serif "I" Palet Website: Accent ke Text -->
+    <linearGradient id="ikfinaSerifGrad" x1="120" y1="68" x2="120" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2F5D4A"/>
+      <stop offset="100%" stop-color="#1F2E27"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Dua Titik Kecil di Puncak Mahkota -->
+  <circle cx="120" cy="24" r="2.6" fill="#2F5D4A"/>
+  <circle cx="120" cy="32" r="2.2" fill="#7FA17F"/>
+
+  <!-- 2. Mahkota Bunga / Lotus 3 Kelopak di Atas Huruf "I" -->
+  <!-- Kelopak Tengah -->
+  <path
+    d="M120 38C115.2 45.5 115.2 53.5 120 59.5C124.8 53.5 124.8 45.5 120 38Z"
+    fill="url(#ikfinaSerifGrad)"
+  />
+  <!-- Kelopak Kiri -->
+  <path
+    d="M101 46.5C103.5 53.5 109.5 57.5 115.5 59C113.5 52.5 108 48 101 46.5Z"
+    fill="url(#ikfinaSerifGrad)"
+  />
+  <!-- Kelopak Kanan -->
+  <path
+    d="M139 46.5C136.5 53.5 130.5 57.5 124.5 59C126.5 52.5 132 48 139 46.5Z"
+    fill="url(#ikfinaSerifGrad)"
+  />
+  <!-- Titik Aksen Kiri & Kanan Mahkota -->
+  <circle cx="109" cy="43.5" r="2.3" fill="#2F5D4A"/>
+  <circle cx="131" cy="43.5" r="2.3" fill="#2F5D4A"/>
+
+  <!-- 3. Lingkaran Organik Terbuka (Warna Rose & Terracotta) -->
+  <!-- Busur Kiri -->
+  <path
+    d="M95 62C73.5 71.5 59 93 59 118C59 134 65 148.5 75 159.5"
+    stroke="url(#ikfinaLeafGrad)"
+    stroke-width="5.2"
+    stroke-linecap="round"
+  />
+  <!-- Busur Kanan Bawah -->
+  <path
+    d="M174 96C177.8 104 180 113 180 122.5C180 155 154.5 181 123 182.8"
+    stroke="url(#ikfinaLeafGrad)"
+    stroke-width="5.2"
+    stroke-linecap="round"
+  />
+
+  <!-- 4. Monogram Serif Huruf "I" Klasik (Warna Cocoa & Ink) -->
+  <!-- Bagian Atas Huruf "I" (terpotong halus oleh sulur daun) -->
+  <path
+    d="M104 65H136C136 69.2 131.5 71.5 126.8 72V106L113.2 115.5V72C108.5 71.5 104 69.2 104 65Z"
+    fill="url(#ikfinaSerifGrad)"
+  />
+  <!-- Bagian Bawah Huruf "I" -->
+  <path
+    d="M113.2 126.5L126.8 117V187C131.5 187.5 136 189.8 136 194H104C104 189.8 108.5 187.5 113.2 187V126.5Z"
+    fill="url(#ikfinaSerifGrad)"
+  />
+
+  <!-- 5. Sulur Organik & Daun Berongga yang Melingkar Anggun (Warna Terracotta - Rose) -->
+  <!-- Lengkungan Sulur dari Bawah Kiri Naik ke Kanan Atas -->
+  <path
+    d="M103 193.5C82 189 72 171 78 152C85 131 114 118 139 98"
+    stroke="url(#ikfinaLeafGrad)"
+    stroke-width="6.5"
+    stroke-linecap="round"
+  />
+  <!-- Outline Daun Berongga di Ujung Kanan Atas -->
+  <path
+    d="M135 102C134 81 149 67 171 64C169 86 155 101 135 102Z"
+    stroke="url(#ikfinaLeafGrad)"
+    stroke-width="5.5"
+    stroke-linejoin="round"
+  />
+  <!-- Tulang Daun di Tengah -->
+  <path
+    d="M137 100L164 71"
+    stroke="url(#ikfinaLeafGrad)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+</svg>
