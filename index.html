@@ -497,6 +497,13 @@
       <p class="text-[11px] uppercase tracking-[0.18em] text-clay font-medium" data-i18n="loaderText">Preparing warm interfaces...</p>
     </div>
   </div>
+  <script>
+    // Keep the page usable if a remote animation library delays the load event.
+    window.setTimeout(() => {
+      const preloader = document.getElementById('preloader');
+      if (preloader) preloader.classList.add('is-done');
+    }, 2500);
+  </script>
 
   <!-- Top Scroll Progress Line -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -736,9 +743,26 @@
       <h3 class="font-display text-lg font-bold mb-1" data-i18n="studentFood">Student Street-Food Discovery</h3><p class="text-xs text-clay leading-relaxed" data-i18n="foodDesc">Eliminating "PHP" moments with real-time open/closed indicators and verified menu prices.</p></div>
     <div class="mt-5 pt-4 border-t border-ink/10 flex justify-between text-xs uppercase tracking-wider text-terracotta font-semibold"><span data-i18n="openCase">Open Case Study</span><span>→</span></div>
   </article>
+  <article data-case-study-card="labuh" role="button" tabindex="0" class="glow-card group rounded-2xl bg-ivory text-ink p-6 shadow-warm-sm flex flex-col justify-between border border-ink/10 cursor-pointer w-[min(86vw,30rem)] shrink-0">
+    <div><div class="flex justify-between text-[11px] uppercase tracking-wider text-clay mb-3"><span>Mobile · Well-being</span><span class="text-terracotta font-bold">Labuh</span></div><span class="inline-flex px-2.5 py-1 rounded-full bg-rose/30 text-cocoa text-[10px] uppercase tracking-wider font-semibold mb-4">TECHCOMFEST 2027</span>
+      <div class="relative rounded-xl overflow-hidden aspect-[16/10] bg-[#FBF8F3] border border-ink/10 mb-5 flex items-center justify-center"><img src="./images/labuh/cover.png" alt="Labuh logo" class="h-full w-auto max-w-full object-contain" /></div>
+      <h3 class="font-display text-lg font-bold mb-1">Labuh — Teman Sehat Harian</h3><p class="text-xs text-clay leading-relaxed">Check-in suasana hati dan tidur, catat makan dan minum, serta lihat ritme keseharian dalam satu aplikasi.</p></div>
+    <span class="mt-5 pt-4 border-t border-ink/10 flex justify-between text-xs uppercase tracking-wider text-terracotta font-semibold"><span>Open Case Study</span><span>→</span></span>
+  </article>
+  <article data-case-study-card="jalur" role="button" tabindex="0" class="glow-card group rounded-2xl bg-ivory text-ink p-6 shadow-warm-sm flex flex-col justify-between border border-ink/10 cursor-pointer text-left w-[min(86vw,30rem)] shrink-0">
+    <div class="w-full"><div class="flex justify-between text-[11px] uppercase tracking-wider text-clay mb-3"><span data-i18n="jalurCategory">Peta Jalan</span><span class="text-terracotta font-bold">Jalur</span></div><span class="inline-flex px-2.5 py-1 rounded-full bg-[#2557D6]/10 text-[#2557D6] text-[10px] uppercase tracking-wider font-semibold mb-4">DEFORKAFEST 2026</span>
+      <div class="relative rounded-xl overflow-hidden aspect-[16/10] bg-[#F5F5F5] border border-ink/10 mb-5 flex items-center justify-center"><img src="./images/jalur/cover.png" alt="Jalur logo — Peta jalan studimu" class="h-full w-auto max-w-full object-contain" /></div>
+      <h3 class="font-display text-lg font-bold mb-1" data-i18n="jalurCardTitle">Kenali Progresmu, Rencanakan Kelulusanmu!</h3><p class="text-xs text-clay leading-relaxed" data-i18n="jalurCardDesc">Peta jalan studimu: pantau, simulasikan, lalu putuskan dengan tenang.</p></div>
+    <span class="mt-5 pt-4 border-t border-ink/10 flex justify-between text-xs uppercase tracking-wider text-terracotta font-semibold"><span data-i18n="jalurOpen">Jelajahi</span><span>→</span></span>
+  </article>
 </div>
       </div>
     </section>
+    <script>
+      const featuredRail = document.getElementById('pillarCards');
+      const streetFoodCard = featuredRail?.querySelector('[data-case-study-card="streetfood"]');
+      if (streetFoodCard) featuredRail.appendChild(streetFoodCard);
+    </script>
     <!-- =========================================================
          5. STORY / JOURNEY SECTION
     ========================================================== -->
@@ -812,7 +836,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
             <p class="text-xs uppercase tracking-[0.14em] text-terracotta font-semibold mb-2" data-i18n="casesTag">Selected Case Studies</p>
-            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="casesTitle">Five research-backed products.</h2>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="casesTitle">Seven selected projects.</h2>
           </div>
           <p class="text-sm text-clay" data-i18n="casesSub">Click any project to inspect research metrics, user flows, and usability iterations.</p>
         </div>
@@ -835,12 +859,25 @@
             <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-clay"><span><span data-managed-field="role">Lead UI/UX Designer &amp; Team Lead</span></span><span class="hidden sm:inline">·</span><span><span data-managed-field="description">MEDIKA is a medication management and pharmacy ordering app that helps...</span></span><span class="w-9 h-9 rounded-full border border-ink/15 flex items-center justify-center text-ink">↗</span></div>
           </button>
                     <button type="button" onclick="openManagedProject(5)" data-managed-project="5" data-cursor="view" class="project-row managed-project-row w-full text-left py-7 sm:py-9 px-3 sm:px-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-blush/70 transition-colors duration-200 group">
-            <div class="space-y-1.5"><div class="flex items-center gap-3"><span class="text-xs font-semibold text-terracotta">05</span><span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[11px] font-semibold"><span data-managed-field="category">UX Research &amp; Ideation</span></span></div><h3 class="font-display text-2xl sm:text-3xl font-bold text-ink group-hover:translate-x-1.5 transition-transform duration-200">StreetFood Finder</h3></div>
+            <div class="space-y-1.5"><div class="flex items-center gap-3"><span class="text-xs font-semibold text-terracotta">07</span><span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[11px] font-semibold"><span data-managed-field="category">UX Research &amp; Ideation</span></span></div><h3 class="font-display text-2xl sm:text-3xl font-bold text-ink group-hover:translate-x-1.5 transition-transform duration-200">StreetFood Finder</h3></div>
             <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-clay"><span><span data-managed-field="role">UX Researcher &amp; Product Designer</span></span><span class="hidden sm:inline">·</span><span><span data-managed-field="description">A campus food discovery concept focused on reliable opening hours, cle...</span></span><span class="w-9 h-9 rounded-full border border-ink/15 flex items-center justify-center text-ink">↗</span></div>
+          </button>
+                    <button type="button" onclick="openCaseStudy('jalur')" data-cursor="view" class="project-row w-full text-left py-7 sm:py-9 px-3 sm:px-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-blush/70 transition-colors duration-200 group">
+            <div class="space-y-1.5"><div class="flex items-center gap-3"><span class="text-xs font-semibold text-terracotta">05</span><span class="px-2.5 py-0.5 rounded-full bg-[#2557D6]/10 text-[#2557D6] text-[11px] font-semibold"><span data-managed-field="category">UI/UX DEFORKAFEST 2026</span></span></div><h3 class="font-display text-2xl sm:text-3xl font-bold text-ink group-hover:translate-x-1.5 transition-transform duration-200">Jalur</h3></div>
+            <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-clay"><span><span data-managed-field="role">UI/UX Designer</span></span><span class="hidden sm:inline">·</span><span><span data-managed-field="description">Peta jalan studimu: pantau, simulasikan, lalu putuskan dengan tenang.</span></span><span class="w-9 h-9 rounded-full border border-ink/15 flex items-center justify-center text-ink">↗</span></div>
+          </button>
+          <button type="button" onclick="openCaseStudy('labuh')" data-cursor="view" class="project-row w-full text-left py-7 sm:py-9 px-3 sm:px-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-blush/70 transition-colors duration-200 group">
+            <div class="space-y-1.5"><div class="flex items-center gap-3"><span class="text-xs font-semibold text-terracotta">06</span><span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[11px] font-semibold">UI/UX Design · TECHCOMFEST 2027</span></div><h3 class="font-display text-2xl sm:text-3xl font-bold text-ink group-hover:translate-x-1.5 transition-transform duration-200">Labuh</h3></div>
+            <div class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-clay"><span>Ketua Tim &amp; Perancang UI/UX</span><span class="hidden sm:inline">·</span><span>Aplikasi pendamping digital untuk keseimbangan fisik dan mental.</span><span class="w-9 h-9 rounded-full border border-ink/15 flex items-center justify-center text-ink">↗</span></div>
           </button>
                   </div>
       </div>
     </section>
+    <script>
+      const projectList = document.getElementById('projectList');
+      const streetFoodRow = projectList?.querySelector('[data-managed-project="5"]');
+      if (projectList && streetFoodRow) projectList.appendChild(streetFoodRow);
+    </script>
 
     
     <!-- =========================================================
@@ -865,17 +902,8 @@
                 <span class="text-xs text-clay font-medium">2026</span>
               </div>
 
-              <!-- SPACE FOTO SERTIFIKAT 1: Ganti src="" dengan path/URL foto sertifikat asli kamu -->
-              <div class="relative rounded-xl overflow-hidden aspect-[16/11] bg-ivory border border-ink/10 mb-5">
-                <img src="" alt="Sertifikat Juara 1 Elektro Expo 2026" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden');" />
-                <div class="w-full h-full p-4 flex flex-col justify-between bg-gradient-to-br from-ivory via-blush to-ivory">
-                  <div class="text-[10px] uppercase tracking-wider text-clay font-semibold">Politeknik Negeri Semarang</div>
-                  <div class="font-serif text-lg text-ink leading-snug" data-i18n="awardName">Lomba Inovasi Elektro Expo Tingkat Nasional</div>
-                  <div class="pt-2 border-t border-ink/10 flex items-center justify-between text-[10px] text-clay">
-                    <span>No. 014/JR/EE/0807A/2026</span>
-                    <span class="text-terracotta font-semibold" data-i18n="photoSlot">Photo Slot ✓</span>
-                  </div>
-                </div>
+              <div class="relative rounded-xl overflow-hidden aspect-[16/11] bg-white border border-ink/10 mb-5">
+                <iframe src="./certificates/elektro-expo-juara-1.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=Fit" title="Juara 1 Elektro Expo 2026 certificate cover" class="w-full h-full" loading="lazy"></iframe>
               </div>
 
               <h3 class="font-display text-xl font-bold text-ink mb-1" data-i18n="awardTitle">Juara 1 Desain UI/UX</h3>
@@ -887,24 +915,21 @@
             </div>
           </div>
 
-          <!-- MEDIKA: Top 4 result, certificate not issued yet -->
-          <div class="glow-card shrink-0 w-[min(86vw,380px)] md:w-[calc(50%-0.75rem)] xl:w-[calc(33.333%-1rem)] rounded-2xl bg-ivory border border-ink/10 p-7 flex flex-col justify-between shadow-warm-sm">
+          <!-- MEDIKA: Top 4 certificate -->
+          <div onclick="window.open('./certificates/medika-it-comp-2026-finalist.pdf', '_blank', 'noopener')" data-cursor="view" class="glow-card shrink-0 w-[min(86vw,380px)] md:w-[calc(50%-0.75rem)] xl:w-[calc(33.333%-1rem)] rounded-2xl bg-ivory border border-ink/10 p-7 flex flex-col justify-between shadow-warm-sm cursor-pointer">
             <div>
               <div class="flex items-center justify-between mb-5">
-                <span class="px-3 py-1 rounded-full bg-terracotta text-ivory text-[11px] uppercase tracking-wider font-semibold" data-i18n="medikaTop4Badge">Top 4</span>
+                <span class="px-3 py-1 rounded-full bg-terracotta text-ivory text-[11px] uppercase tracking-wider font-semibold">Top 4</span>
                 <span class="text-xs text-clay font-medium">MEDIKA</span>
               </div>
-              <div class="rounded-xl aspect-[16/11] bg-gradient-to-br from-blush via-ivory to-blush border border-ink/10 mb-5 flex items-center justify-center p-6 text-center">
-                <div>
-                  <div class="font-display text-3xl font-bold text-terracotta mb-2" data-i18n="medikaTop4Art">TOP 4</div>
-                  <p class="text-xs uppercase tracking-wider text-clay" data-i18n="certificatePending">Certificate pending</p>
-                </div>
+              <div class="rounded-xl overflow-hidden aspect-[16/11] bg-white border border-ink/10 mb-5">
+                <iframe src="./certificates/medika-it-comp-2026-finalist.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=Fit" title="MEDIKA Top 4 certificate cover" class="w-full h-full" loading="lazy"></iframe>
               </div>
-              <h3 class="font-display text-xl font-bold text-ink mb-2" data-i18n="medikaTop4Title">MEDIKA · Top 4 Achievement</h3>
-              <p class="text-sm text-clay leading-relaxed" data-i18n="medikaTop4Description">MEDIKA entered two competitions. This Top 4 result is from the other competition; its certificate has not been issued yet.</p>
+              <h3 class="font-display text-xl font-bold text-ink mb-2">MEDIKA · Top 4 Achievement</h3>
+              <p class="text-sm text-clay leading-relaxed">MEDIKA finalist certificate · UI/UX IT COMP 2026.</p>
             </div>
             <div class="mt-5 pt-4 border-t border-ink/10 text-xs uppercase tracking-wider text-terracotta font-semibold">
-              <span data-i18n="certificatePending">Certificate pending</span>
+              <a href="./certificates/medika-it-comp-2026-finalist.pdf" target="_blank" rel="noopener noreferrer" class="hover:underline">View certificate ↗</a>
             </div>
           </div>
 
@@ -1011,16 +1036,13 @@
         <button type="button" onclick="scrollToTop()" class="text-rose hover:text-ivory transition-colors" data-cursor="link" data-i18n="backToTop">Back to top ↑</button>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between text-[11px] text-blush/50 gap-2">
-      <span>© 2026 Ikfina Arzaqi Nafi'ah. <span data-i18n="footerCrafted">Crafted with calm precision.</span></span>
-      <span data-i18n="footerEdition">Rose · Cocoa · Terracotta Edition</span>
-    </div>
+    <p class="max-w-7xl mx-auto mt-6 text-[11px] text-blush/50 sm:text-right"><span data-i18n="lastUpdated">Last updated</span>: 27 Dec 2026</p>
   </footer>
 
   <div id="managedProjectModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="managedProjectTitle" onclick="if(event.target===this)closeManagedProject()">
     <div class="bg-ivory text-ink w-full max-w-5xl max-h-[92vh] rounded-3xl shadow-warm border border-ink/15 overflow-hidden flex flex-col">
       <div class="px-6 py-4 bg-blush border-b border-ink/10 flex items-center justify-between"><span id="managedProjectEyebrow" class="text-xs uppercase tracking-wider text-terracotta font-semibold">Full App Screens &amp; Flows</span><button type="button" onclick="closeManagedProject()" class="w-9 h-9 rounded-full bg-ivory border border-ink/15">×</button></div>
-      <div class="p-4 sm:p-7 overflow-y-auto"><div id="managedProjectEmbed" class="hidden mb-6"></div><div id="managedProjectSlides" class="space-y-5 mb-6"></div><p id="managedProjectMeta" class="text-xs uppercase tracking-wider text-terracotta font-semibold"></p><h3 id="managedProjectTitle" class="font-display text-3xl font-bold mt-2"></h3><p id="managedProjectDescription" class="text-sm sm:text-base leading-relaxed text-clay mt-4 whitespace-pre-line"></p><a id="managedProjectLink" class="inline-flex mt-6 px-5 py-3 rounded-full bg-terracotta text-ivory text-sm font-semibold" target="_blank" rel="noopener noreferrer">View prototype ↗</a></div>
+      <div class="p-4 sm:p-7 overflow-y-auto"><div id="managedProjectEmbed" class="hidden mb-6"></div><div id="managedProjectSlides" class="space-y-5 mb-6"></div><p id="managedProjectMeta" class="text-xs uppercase tracking-wider text-terracotta font-semibold"></p><h3 id="managedProjectTitle" class="font-display text-3xl font-bold mt-2"></h3><p id="managedProjectDescription" class="text-sm sm:text-base leading-relaxed text-clay mt-4 whitespace-pre-line"></p><a id="managedProjectLink" class="inline-flex mt-6 px-5 py-3 rounded-full bg-terracotta text-ivory text-sm font-semibold" target="_blank" rel="noopener noreferrer">View prototype ↗</a><a id="managedProjectDocument" class="hidden sm:inline-flex mt-6 ml-3 px-5 py-3 rounded-full border border-ink/15 text-ink text-sm font-semibold" target="_blank" rel="noopener noreferrer">Design document PDF ↗</a></div>
     </div>
   </div>
 
@@ -1083,9 +1105,34 @@
   ========================================================== -->
   <script>
     const MANAGED_PROJECTS = {"1":{"title":"LaporHub","category":"Civic Tech \u00b7 Elektro Expo 2026","role":"Lead UI\/UX Designer \u0026 Team Lead","description":"LaporHub (LaporWarga) is a digital public complaint platform designed to help residents easily report various issues in their surroundings. It enables faster, more accessible, and transparent reporting while helping local authorities manage and follow up on complaints to create safer, cleaner, and more sustainable communities.","prototype_url":"https:\/\/www.figma.com\/proto\/PTg5AWkOATZzM1nBkCTq4Q\/LaporHub?node-id=13-1243\u0026viewport=1268%2C276%2C0.2\u0026t=lOXUoneXI3zrc0Wf-1\u0026scaling=scale-down\u0026content-scaling=fixed\u0026starting-point-node-id=13%3A1243\u0026show-proto-sidebar=1\u0026page-id=0%3A1","image_url":".\/storage\/portfolio\/projects\/UEPA5n6wI8L10kcVGCHlGS0SaSynZajzk878qI7i.png","screen_title":"Welcome Screen","screen_description":"Introduces LaporHub and provides access to the application.","slides":[{"image_url":".\/storage\/portfolio\/project-slides\/LL0ZMpaedV4FKMDqoxPIPOvLF4sp4JFjsx1NrT1I.png","title":"Welcome Screen","description":"Introduces LaporHub and provides access to the application."},{"image_url":".\/storage\/portfolio\/project-slides\/hjClEHpCnaLtCeuqHKRdCAlNXHOBW0uHWKgJ8LaH.png","title":"Welcome Screen","description":"Introduces LaporHub and provides access to the application."},{"image_url":".\/storage\/portfolio\/project-slides\/X1SOpkALE3qPybE8zWMIaSphEVGOXARVpILAhWxX.png","title":"Splash Screen","description":"Displays the app logo while loading"},{"image_url":".\/storage\/portfolio\/project-slides\/LZHEnJj2kipDCa8OUSeCuue1uh2HvsYAn1ss0gyP.png","title":"Authentication Selection Page","description":"Allows users to choose between logging in or creating a new account."},{"image_url":".\/storage\/portfolio\/project-slides\/4F8CHg3nLpH8Cw9rpx3RLJUyZGdYMqF2fbOmsiEi.png","title":"Login Screen","description":"Allows existing users to access their accounts."},{"image_url":".\/storage\/portfolio\/project-slides\/h7ei8DKGOCgdZBmgdccAflDec2EcQ3RkCq1RdoMe.png","title":"Register Page","description":"Enables new users to create an account."},{"image_url":".\/storage\/portfolio\/project-slides\/4nWP43hybUZp0rSiB2tU60B2ICYV2pcrLS8gF5HR.png","title":"OTP Verification Page","description":"Allows users to verify their identity using a one-time password."},{"image_url":".\/storage\/portfolio\/project-slides\/YYfo8TGLj4m4gEU0vXXVg8FRsuO51u845udr7Wny.png","title":"Home Screen","description":"Displays an overview of reports, notifications, and community activities."},{"image_url":".\/storage\/portfolio\/project-slides\/pojnxJynw1kZznZm7n5c5wSOLQ3yWLaKMcPYydm3.png","title":"Search Page","description":"Allows users to search for reports and relevant information."},{"image_url":".\/storage\/portfolio\/project-slides\/zlAZ4QvhLSdqa0jGVvT3hICVVGZySuMYhKaHPHXq.png","title":"Report Form","description":"Step 1: Report Details \u2013 Allows users to provide complaint information and upload supporting photos."},{"image_url":".\/storage\/portfolio\/project-slides\/2iB0Q1MLeDKz0ZhrLBQGsWFEKaOxK1m3Fk0zxdCY.png","title":"Report Form","description":"Step 2: Location \u2013 Enables users to specify and adjust the report location."},{"image_url":".\/storage\/portfolio\/project-slides\/mn279Jgf79PrvIE0nGXOjBWZ07H0ADbg56nekDp3.png","title":"Report Form","description":"Step 3: Confirmation \u2013 Displays report details for review before submission."},{"image_url":".\/storage\/portfolio\/project-slides\/t5clI00ER8IYV3AEMumLXDIAA9YdWWCGdARCMLvi.png","title":"Statistics Overview","description":"Displays users\u0027 points, achievements, and activity summaries."},{"image_url":".\/storage\/portfolio\/project-slides\/ssXkUfr1JuVVsMiz4ixwy5wozqiF9kitxcLXQe3s.png","title":"Badge collection","description":"Showcases badges earned through user participation and activities."},{"image_url":".\/storage\/portfolio\/project-slides\/zJKdGkcPVVSVQtN6xIf8ns4bd7G2ldnAWqSp9H4g.png","title":"points details","description":"Provides a breakdown of points earned from completed activities."},{"image_url":".\/storage\/portfolio\/project-slides\/AUDj3GY2NhtFWYNkyJKIFQDzvsHRsAIeiAI0N8rn.png","title":"Profile Page","description":"Allows users to view and manage their personal information."},{"image_url":".\/storage\/portfolio\/project-slides\/6Q3U5qp7VnZnl94Na19vZDSPai3KjQ2Sz92sBcCv.png","title":"Report history page","description":"Displays previously submitted reports and their statuses."},{"image_url":".\/storage\/portfolio\/project-slides\/3Nt4WfPs8kT8UujGkfsbVr9EmCOrX5dKfNLt0L9k.png","title":"Support Others\u0027 Reports Page","description":"Enables users to support and engage with reports submitted by others."},{"image_url":".\/storage\/portfolio\/project-slides\/SgYumEqAwUz6FLUMvLvFNlAkdiUIXgZsGtr38XMz.png","title":"Rejected Report Page","description":"Displays reports that have been rejected along with the reasons."},{"image_url":".\/storage\/portfolio\/project-slides\/MhB1VLcZtsJxtFsXxKISQpAYhElmLWGhDKM9v95C.png","title":"Report Details Page","description":"Provides comprehensive information about a submitted report and its progress."}]},"2":{"title":"TrashGo","category":"Smart Waste \u00b7 UINIC 8.0","role":"Lead UI\/UX Designer \u0026 Team Lead","description":"TrashGo is an integrated waste management platform designed to simplify waste reporting and optimize waste collection operations. The application connects residents and field officers through location-based reporting, real-time fleet tracking, and task management features to create a more efficient and responsive waste management ecosystem.","prototype_url":"https:\/\/www.figma.com\/proto\/ROKQ8q6pja5VlSNqbORfHT\/TrashGO?node-id=241-1736\u0026p=f\u0026viewport=-2962%2C1156%2C0.21\u0026t=EzwYg383Clskefjm-1\u0026scaling=scale-down\u0026content-scaling=fixed\u0026starting-point-node-id=241%3A1736\u0026show-proto-sidebar=1\u0026page-id=0%3A1","image_url":".\/storage\/portfolio\/projects\/1UczdnGtmWlqOp1j9sA8WpyALm6yjP1Vju15EjON.png","screen_title":"Welcome Screen","screen_description":"Introduces TrashGO with a clean, green identity and a clear start button.","slides":[{"image_url":".\/storage\/portfolio\/project-slides\/toAW9xBTSJ1X2DYOuNmem32WiVsYSliRTiIiRr1k.png","title":"Login Page","description":"Sign in quickly with email, phone, Facebook, or Google."},{"image_url":".\/storage\/portfolio\/project-slides\/aDsIANOmlaXQRUaZgdn0JcZkdueMFT5KoyIkm5tk.png","title":"Register","description":"A simple sign-up form that asks for an email or phone number, first and last name, and a password with confirmation, so new users can get started in one short step."},{"image_url":".\/storage\/portfolio\/project-slides\/fIo3c63y55erjZflTtwhkHdQnVgHOJwn09CK8X0k.png","title":"Email Confirmation","description":"A verification screen that asks users to enter the 5-digit code sent to their email. It includes a resend timer and a clear Verify button to keep accounts secure."},{"image_url":".\/storage\/portfolio\/project-slides\/1UTYtj428aj2ZJ6HG5qXxWea2MHUz8HIP2HI5t0F.png","title":"Login success","description":"A confirmation screen that tells users they have signed in successfully and takes them straight to the Home screen."},{"image_url":".\/storage\/portfolio\/project-slides\/U7zPMDjJqdZu3s1iCXzFtoXzebY4AwNMEAna7Y0H.png","title":"Splash Screen","description":"Introduces TrashGO with its green identity, the tagline \u0022Sampah Terkelola, Lingkungan Terjaga,\u0022 and a start button."},{"image_url":".\/storage\/portfolio\/project-slides\/5z8DY6dmMMM5pfIr0hAlCw0OEqo1xsb9AYYc4Ocl.png","title":"Home(User)","description":"Shows the nearest truck, full-bin reports, a quick report button, and today\u0027s pickup schedule."},{"image_url":".\/storage\/portfolio\/project-slides\/jI3pVbdFtLBPx5EIdTTrXGrTR3DBfkJEvuCCv7TN.png","title":"Search Report","description":"Lets residents quickly find any report by keyword and filter it by status."},{"image_url":".\/storage\/portfolio\/project-slides\/UXL2Gz6PziNFTUbor3aeeYzxgxtZAxeOBbH5xbKy.png","title":"Maps","description":"Displays nearby trucks and full bins on a map, with filters, status cards, and a track-collector shortcut."},{"image_url":".\/storage\/portfolio\/project-slides\/t96Oh7zyTo5fMatcGwtFB42pkeZfbkMh6lUlRFgr.png","title":"Truck Detail","description":"Shows a truck\u0027s code, status, photo, vehicle type, plate number, and the driver in charge."},{"image_url":".\/storage\/portfolio\/project-slides\/rbH596sUOCt5tnEZESPdiI1pxap7OCldNPajueBU.png","title":"Truck Tracking","description":"Follows the truck\u0027s live route to the pickup point, with distance and estimated arrival time."},{"image_url":".\/storage\/portfolio\/project-slides\/2QWwJxmU2V8WrvtG4gj7KnckicaTFSSvd5K1W9ZV.png","title":"Schedule","description":"Shows a weekly calendar and a timeline of today\u0027s pickups, so residents know when the truck arrives."},{"image_url":".\/storage\/portfolio\/project-slides\/o2YUEeEBW6iS9kmnvDsYiTe0mxUUrExNVlFimjJY.png","title":"Report Step 1 (Details)","description":"Lets residents add a photo, title, address, GPS location, and description of the problem."},{"image_url":".\/storage\/portfolio\/project-slides\/271F1EMJnQmqqvg4hj0LVa1jW7eRbhFEjjMxEsWR.png","title":"Report Step 2 (Confirmation)","description":"Shows a summary of the report and its photo proof to review before sending."},{"image_url":".\/storage\/portfolio\/project-slides\/xT1mDsLJth3c8ZNPkrYBfz8PM3v4H3IBNH3mhEig.png","title":"Report Detail","description":"Shows a report\u0027s photo, location, assigned collector, status timeline, and proof once it is handled."},{"image_url":".\/storage\/portfolio\/project-slides\/SlJ41ZGKGCCh5GbMtT88SxI33ZxKguvi8OAxq79M.png","title":"Home (Collector)","description":"Gives a daily overview of incoming reports, active trucks, tasks, and route progress."},{"image_url":".\/storage\/portfolio\/project-slides\/DisGwTLSBYrnLVAXloqqIY6QhVsA8Y5BPG7Q1Avu.png","title":"Trucks","description":"Lists every truck with its status, driver, and current assignment, with search and filters."},{"image_url":".\/storage\/portfolio\/project-slides\/6ba9NQVdC0Z89hHsFXXv3isaZWl5vVSgk28PU7ed.png","title":"Route Navigation","description":"Guides the collector to the next stop with the route, distance, and estimated arrival time."},{"image_url":".\/storage\/portfolio\/project-slides\/qDCD8iwNiet48mObd4XS3EXV8QKhHbMxwy1cRtjG.png","title":"Photo Method","description":"Lets the collector choose to take a new photo or pick one from the gallery as proof of completion."},{"image_url":".\/storage\/portfolio\/project-slides\/7tBJRvhsTEDm2odW3nWVDxTrJBDkEqfXJH0okNOb.png","title":"Camera","description":"Opens the camera so the collector can take a photo as proof of the completed pickup."},{"image_url":".\/storage\/portfolio\/project-slides\/TdiAvuCNvcUxWzjL4lhvwJhnhT8l30nsaXUEjJOy.png","title":"Upload Success","description":"Confirms the proof photo was uploaded and the task is marked complete."}]},"4":{"title":"TemangGo","category":"Smart Tourism \u00b7 KRENOVA 2026","role":"Lead Product Designer \u0026 Innovator","description":"A smart tourism concept connecting travelers with local destinations, culture, and small businesses.","prototype_url":null,"image_url":null,"screen_title":"TemangGo","screen_description":"A smart tourism concept connecting travelers with local destinations, culture, and small businesses.","slides":[]},"3":{"title":"MEDIKA","category":"Health Care \u00b7 IT FEST 2026","role":"Lead UI\/UX Designer \u0026 Team Lead","description":"MEDIKA is a medication management and pharmacy ordering app that helps patients stay on top of their prescriptions. Users can set medication reminders, order medicine online, and choose between in-store pickup or home delivery, with QRIS or cash payment. I led the UI\/UX design from research and wireframes to the final high-fidelity prototype, and coordinated the team as Team Lead for IT FEST 2026.","prototype_url":"https:\/\/www.figma.com\/proto\/GL0E1EDV8y4TmfcfdFdGVa\/MEDIKA?node-id=3492-3284\u0026p=f\u0026viewport=-1442%2C27%2C0.29\u0026t=EALgmh34xVWKPTKZ-1\u0026scaling=scale-down\u0026content-scaling=fixed\u0026starting-point-node-id=3492%3A3284\u0026show-proto-sidebar=1\u0026page-id=0%3A1","image_url":".\/storage\/portfolio\/projects\/medika-01-welcome-to-medika.png","screen_title":"Welcome to MEDIKA","screen_description":"Opening screen welcoming users and inviting them to start the MEDIKA experience.","slides":[{"image_url":".\/storage\/portfolio\/project-slides\/medika-02.png","title":"Onboarding \u2014 Medication","description":"Introduces medicine schedules, reminders, and tracking in one place."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-03.png","title":"Onboarding \u2014 Pharmacy","description":"Explains how users can find medicine and nearby pharmacies."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-04.png","title":"Welcome \u2014 Sign In or Register","description":"After onboarding, users choose whether to sign in or create an account."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-05.png","title":"Sign In","description":"Sign in with email or phone, password, or Google."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-06.png","title":"Create Account","description":"Register with name, email, phone, password, terms agreement, or Google."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-07.png","title":"OTP Verification","description":"Verify identity with a code sent by WhatsApp or email and request another code after the countdown."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-08.png","title":"Pharmacy Discovery","description":"Search medicines, upload a prescription, and explore nearby pharmacies with distance, ratings, and delivery estimates."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-09.png","title":"Order Details","description":"Review the delivery address, medicine dosage, price breakdown, payment method, and delivery or pickup option."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-10.png","title":"QRIS Payment","description":"Pay by scanning or saving the QR code, then check payment status before the timer expires."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-11.png","title":"Order Confirmed","description":"See the selected pharmacy, order status, estimated completion time, and shortcuts to order details or home."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-12.png","title":"Order Tracking","description":"Follow the order timeline and courier, contact the courier, and review ordered items and payment summary."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-13.png","title":"Order Arrived \u0026 Rating","description":"See the amount due to the courier and rate the service with quick feedback tags."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-14.png","title":"Add Medicine \u2014 Basic Info","description":"Enter medicine name, type, dosage, and amount per intake."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-15.png","title":"Add Medicine \u2014 Schedule","description":"Set frequency, reminder times, and whether to take it before, after, or with meals."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-16.png","title":"Add Medicine \u2014 Duration \u0026 Stock","description":"Set treatment dates or ongoing use, remaining stock, and optional notes."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-17.png","title":"Add Medicine \u2014 Review","description":"Review medicine details, schedule, and reminder settings before saving."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-18.png","title":"Medicine Added","description":"Confirm the medicine was saved and reminders are active, then view the schedule or add another medicine."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-19.png","title":"Profile \u0026 Progress","description":"View weekly adherence, a 7-day streak, linked caregiver, saved pharmacies, notifications, and support."},{"image_url":".\/storage\/portfolio\/project-slides\/medika-20.png","title":"Medika Respon","description":"Search and filter health tips, guides, and news articles."}]},"5":{"title":"StreetFood Finder","category":"UX Research \u0026 Ideation","role":"UX Researcher \u0026 Product Designer","description":"A campus food discovery concept focused on reliable opening hours, clear pricing, and student needs.","prototype_url":null,"image_url":null,"screen_title":"StreetFood Finder","screen_description":"A campus food discovery concept focused on reliable opening hours, clear pricing, and student needs.","slides":[]}};
+    MANAGED_PROJECTS["6"] = {
+      title: "Jalur",
+      category: "UI/UX DEFORKAFEST 2026",
+      role: "UI/UX Designer",
+      description: "Peta jalan studimu: pantau, simulasikan, lalu putuskan dengan tenang.",
+      prototype_url: "https://www.figma.com/design/0Y8ux4TbjM5LnwjkhQgZaG/Jalur?node-id=0-1&t=0tT8HOUsOjaJwkjT-1",
+      image_url: "./images/jalur/Android%20Large%20-%2012.png",
+      screen_title: "Jalur",
+      screen_description: "Peta jalan studimu",
+      hideSlideNumbers: true,
+      slides: [
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%202.png", title: "Kenali Progresmu, Rencanakan Kelulusanmu!" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%203.png", title: "Mentoring" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%204.png", title: "Mentoring" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%206.png", title: "Profile" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%207.png", title: "Peta Jalan" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2012.png", title: "Prediksi" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2018.png", title: "Pahami Progress Studimu" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2019.png", title: "Kamu tidak Sendirian" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2021.png", title: "Jelajahi" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2042.png", title: "Selamat datang di Jalur" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2047.png", title: "Masuk" },
+        { image_url: "./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2048.png", title: "Profile" }
+      ]
+    };
     function getManagedCaseKey(project) {
       const title = String(project?.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const knownTitles = { laporhub: 'laporhub', trashgo: 'trashgo', medika: 'medika', temanggo: 'temanggo', streetfoodfinder: 'streetfood' };
+      const knownTitles = { laporhub: 'laporhub', trashgo: 'trashgo', medika: 'medika', temanggo: 'temanggo', streetfoodfinder: 'streetfood', jalur: 'jalur' };
       return knownTitles[title] || null;
     }
     function getManagedProjectPresentation(project) {
@@ -1168,9 +1215,13 @@
         const number = document.createElement('span'); number.className = 'text-[10px] uppercase tracking-widest text-terracotta font-bold'; number.textContent = `Screen ${String(index + 1).padStart(2, '0')}`;
         const title = document.createElement('h4'); title.className = 'font-display text-base font-bold text-ink'; title.textContent = slide.title;
         const description = document.createElement('p'); description.className = 'text-xs text-clay whitespace-pre-line'; description.textContent = slide.description || '';
-        info.append(number, title, description); card.append(info); gallery.append(card);
+        if (!project.hideSlideNumbers) info.append(number);
+        info.append(title);
+        if (slide.description) info.append(description);
+        card.append(info); gallery.append(card);
       });
       const link = document.getElementById('managedProjectLink'); link.href = project.prototype_url || '#'; link.classList.toggle('hidden', !project.prototype_url);
+      const documentLink = document.getElementById('managedProjectDocument'); documentLink.href = project.document_url || '#'; documentLink.classList.toggle('hidden', !project.document_url);
       const embed = document.getElementById('managedProjectEmbed');
       embed.replaceChildren();
       embed.classList.add('hidden');
@@ -1212,7 +1263,7 @@
     // Bilingual Dictionary (English & Bahasa Indonesia)
     const TRANSLATIONS = {
       en: {
-        documentTitle: 'Ikfina Arzaqi Nafi’ah | UI/UX Designer Portfolio', loadingPortfolio: 'Loading portfolio', primaryNav: 'Primary navigation', languageSwitcher: 'Language switcher', footerEmail: 'Email', footerLinkedIn: 'LinkedIn', footerCrafted: 'Crafted with calm precision.', footerEdition: 'Rose · Cocoa · Terracotta Edition', backToTop: 'Back to top ↑', availableWork: 'Available for work · Semarang, Indonesia ·', ctaWhatsApp: 'WhatsApp', copyEmail: 'click to copy', finalistDescription: 'Selected among the top 4 national teams for user-centered research and interactive prototyping.',
+        documentTitle: 'Ikfina Arzaqi Nafi’ah | UI/UX Designer Portfolio', loadingPortfolio: 'Loading portfolio', primaryNav: 'Primary navigation', languageSwitcher: 'Language switcher', footerEmail: 'Email', footerLinkedIn: 'LinkedIn', footerCrafted: 'Crafted with calm precision.', footerEdition: 'Rose · Cocoa · Terracotta Edition', lastUpdated: 'Last updated', backToTop: 'Back to top ↑', availableWork: 'Available for work · Semarang, Indonesia ·', ctaWhatsApp: 'WhatsApp', copyEmail: 'click to copy', finalistDescription: 'Selected among the top 4 national teams for user-centered research and interactive prototyping.',
         portfolioHighlight: 'Portfolio Highlight', awardedWorks: 'Awarded UX Works', nationalWinner: '1st Place National',
         civicReporting: 'Civic Facility Reporting', civicDesc: '3-step GPS report & Lapo gamification.', tapInspect: 'Tap to inspect →',
         elektroExpo: 'Elektro Expo', trashGoFleet: 'TrashGo Fleet', liveGps: 'Live GPS', truckUxs: '5.00/5.0 Officer UX · <2km Truck Alert',
@@ -1233,7 +1284,7 @@
         uxIdeation: 'UX Research · Ideation', liveStall: 'Live Stall Status', openNow: 'Open Now', honestPrice: 'Honest Price & Queue', studentFood: 'Student Street-Food Discovery', foodDesc: 'Eliminating "PHP" moments with real-time open/closed indicators and verified menu prices.',
         downloadCertificatePdf: 'Download PDF',
         certPlace: '1st Place · National', photoSlot: 'Photo Slot ✓', awardName: 'National Elektro Expo Innovation Competition', awardTitle: '1st Place in UI/UX Design', awardSummary: 'Awarded to Ikfina Arzaqi Nafi’ah · Semarang, September 3, 2026.', insysParticipantBadge: 'Participant', insysParticipantTitle: 'INSYS FEST 2026 Participant', insysParticipantDescription: 'UI/UX Competition · Universitas Muria Kudus · October 14–15, 2026.', viewParticipantCertificate: 'View participation certificate ↗', krenovaParticipantBadge: 'Participant', krenovaParticipantTitle: 'Krenova TemangGo 2026', krenovaParticipantDescription: 'Participant · Temanggung Regency Innovation Competition · June 25, 2026.', viewKrenovaCertificate: 'View certificate ↗', medikaTop4Badge: 'Top 4', medikaTop4Art: 'TOP 4', medikaTop4Title: 'MEDIKA · Top 4 Achievement', medikaTop4Description: 'MEDIKA entered two competitions. This Top 4 result is from the other competition; its certificate has not been issued yet.', certificatePending: 'Certificate pending',
-        ctaWhatsApp: 'WhatsApp', copyEmail: 'click to copy', availableWork: 'Available for work · Semarang, Indonesia ·', backToTop: 'Back to top ↑', footerCrafted: 'Crafted with calm precision.', footerEdition: 'Rose · Cocoa · Terracotta Edition',
+        ctaWhatsApp: 'WhatsApp', copyEmail: 'click to copy', availableWork: 'Available for work · Semarang, Indonesia ·', backToTop: 'Back to top ↑', footerCrafted: 'Crafted with calm precision.', footerEdition: 'Rose · Cocoa · Terracotta Edition', lastUpdated: 'Last updated',
         hoverCaseStudy: 'Case Study', hoverReadResearch: 'Click to read full research →', viewCursor: 'View', closeModal: 'Close modal', closeGallery: 'Close gallery', officialCredential: 'Official Award Credential', presentedTo: 'Presented to',
         loaderText: 'Preparing warm interfaces...',
         navFeatured: 'Featured',
@@ -1270,8 +1321,10 @@
         storyTitle: 'From noticing unkind apps to leading winning teams.',
         storyDesc: "“I didn't start as a designer. I started as someone who noticed when apps felt unkind. Competitions gave me tight deadlines, honest critique, and a reason to lead and sharpen my craft fast. Then the trophies started to follow.”",
         casesTag: 'Selected Case Studies',
-        casesTitle: 'Five research-backed products.',
+        casesTitle: 'Seven selected projects.',
+        jalurRowCategory: 'UI/UX DEFORKAFEST 2026', jalurRole: 'UI/UX Designer', jalurRowDesc: 'Peta jalan studimu: pantau, simulasikan, lalu putuskan dengan tenang.',
         casesSub: 'Click any project to inspect research metrics, user flows, and usability iterations.',
+        jalurCategory: 'Peta Jalan', jalurCardTitle: 'Kenali Progresmu, Rencanakan Kelulusanmu!', jalurCardDesc: 'Peta jalan studimu: pantau, simulasikan, lalu putuskan dengan tenang.', jalurOpen: 'Jelajahi',
         galleryTag: 'Interface Showcase',
         galleryTitle: 'Crafted screens & flows.',
         galleryDrag: 'Drag or scroll horizontally',
@@ -1297,7 +1350,7 @@
         ctaEmailBtn: "Let's work together"
       },
       id: {
-        documentTitle: 'Ikfina Arzaqi Nafi’ah | Portofolio Desainer UI/UX', loadingPortfolio: 'Memuat portofolio', primaryNav: 'Navigasi utama', languageSwitcher: 'Pengubah bahasa', footerEmail: 'Email', footerLinkedIn: 'LinkedIn', footerCrafted: 'Dirancang dengan cermat.', footerEdition: 'Edisi Rose · Cocoa · Terracotta', backToTop: 'Kembali ke atas ↑', availableWork: 'Terbuka untuk pekerjaan · Semarang, Indonesia ·', ctaWhatsApp: 'WhatsApp', copyEmail: 'salin alamat email', finalistDescription: 'Terpilih sebagai salah satu dari 4 tim terbaik nasional berkat riset berpusat pada pengguna dan prototipe interaktif.',
+        documentTitle: 'Ikfina Arzaqi Nafi’ah | Portofolio Desainer UI/UX', loadingPortfolio: 'Memuat portofolio', primaryNav: 'Navigasi utama', languageSwitcher: 'Pengubah bahasa', footerEmail: 'Email', footerLinkedIn: 'LinkedIn', footerCrafted: 'Dirancang dengan cermat.', footerEdition: 'Edisi Rose · Cocoa · Terracotta', lastUpdated: 'Terakhir diperbarui', backToTop: 'Kembali ke atas ↑', availableWork: 'Terbuka untuk pekerjaan · Semarang, Indonesia ·', ctaWhatsApp: 'WhatsApp', copyEmail: 'salin alamat email', finalistDescription: 'Terpilih sebagai salah satu dari 4 tim terbaik nasional berkat riset berpusat pada pengguna dan prototipe interaktif.',
         portfolioHighlight: 'Sorotan Portofolio', awardedWorks: 'Karya UX Pemenang Penghargaan', nationalWinner: 'Juara 1 Nasional',
         civicReporting: 'Pelaporan Fasilitas Publik', civicDesc: 'Pelaporan GPS 3 langkah & gamifikasi Lapo.', tapInspect: 'Ketuk untuk melihat →',
         elektroExpo: 'Elektro Expo', trashGoFleet: 'Armada TrashGo', liveGps: 'GPS Langsung', truckUxs: 'UX Petugas 5,00/5,0 · Notifikasi Truk <2 km',
@@ -1318,7 +1371,7 @@
         uxIdeation: 'Riset UX · Ideasi', liveStall: 'Status Warung Langsung', openNow: 'Buka Sekarang', honestPrice: 'Harga & Antrean Transparan', studentFood: 'Jelajah Kuliner Kaki Lima Mahasiswa', foodDesc: 'Menghindari warung yang ternyata tutup dengan status buka/tutup langsung dan harga menu terverifikasi.',
         downloadCertificatePdf: 'Unduh PDF',
         certPlace: 'Juara 1 · Nasional', photoSlot: 'Slot Foto ✓', awardName: 'Lomba Inovasi Elektro Expo Tingkat Nasional', awardTitle: 'Juara 1 Desain UI/UX', awardSummary: 'Diberikan kepada Ikfina Arzaqi Nafi’ah · Semarang, 3 September 2026.', insysParticipantBadge: 'Peserta', insysParticipantTitle: 'Peserta INSYS FEST 2026', insysParticipantDescription: 'Kompetisi UI/UX · Universitas Muria Kudus · 14–15 Oktober 2026.', viewParticipantCertificate: 'Lihat sertifikat peserta ↗', krenovaParticipantBadge: 'Peserta', krenovaParticipantTitle: 'Krenova TemangGo 2026', krenovaParticipantDescription: 'Peserta · Lomba Krenova Kabupaten Temanggung · 25 Juni 2026.', viewKrenovaCertificate: 'Lihat sertifikat ↗', medikaTop4Badge: 'Top 4', medikaTop4Art: 'TOP 4', medikaTop4Title: 'MEDIKA · Pencapaian Top 4', medikaTop4Description: 'MEDIKA mengikuti dua lomba. Hasil Top 4 ini diraih di lomba yang satunya; sertifikatnya belum terbit.', certificatePending: 'Sertifikat belum terbit',
-        ctaWhatsApp: 'WhatsApp', copyEmail: 'salin alamat email', availableWork: 'Terbuka untuk pekerjaan · Semarang, Indonesia ·', backToTop: 'Kembali ke atas ↑', footerCrafted: 'Dirancang dengan cermat.', footerEdition: 'Edisi Rose · Cocoa · Terracotta',
+        ctaWhatsApp: 'WhatsApp', copyEmail: 'salin alamat email', availableWork: 'Terbuka untuk pekerjaan · Semarang, Indonesia ·', backToTop: 'Kembali ke atas ↑', footerCrafted: 'Dirancang dengan cermat.', footerEdition: 'Edisi Rose · Cocoa · Terracotta', lastUpdated: 'Terakhir diperbarui',
         hoverCaseStudy: 'Studi Kasus', hoverReadResearch: 'Klik untuk membaca riset lengkap →', viewCursor: 'Lihat', closeModal: 'Tutup modal', closeGallery: 'Tutup galeri', officialCredential: 'Sertifikat Penghargaan Resmi', presentedTo: 'Diberikan kepada',
         loaderText: 'Menyiapkan portofolio...',
         navFeatured: 'Unggulan',
@@ -1355,8 +1408,10 @@
         storyTitle: 'Dari peka terhadap aplikasi yang rumit hingga memimpin tim juara.',
         storyDesc: '“Saya tidak memulai sebagai desainer, melainkan seseorang yang peka ketika sebuah aplikasi terasa menyulitkan penggunanya. Kompetisi memberi tenggat waktu ketat, kritik jujur, dan ruang untuk memimpin hingga piala mulai mengikuti.”',
         casesTag: 'Studi Kasus Pilihan',
-        casesTitle: 'Lima produk berbasis riset pengguna.',
+        casesTitle: 'Tujuh proyek pilihan.',
+        jalurRowCategory: 'UI/UX DEFORKAFEST 2026', jalurRole: 'Perancang UI/UX', jalurRowDesc: 'Peta jalan studimu: pantau, simulasikan, lalu putuskan dengan tenang.',
         casesSub: 'Klik proyek mana saja untuk melihat data riset, alur pengguna, dan hasil iterasi desain.',
+        jalurCategory: 'Peta Jalan', jalurCardTitle: 'Kenali Progresmu, Rencanakan Kelulusanmu!', jalurCardDesc: 'Peta jalan studimu: pantau, simulasikan, lalu putuskan dengan tenang.', jalurOpen: 'Jelajahi',
         galleryTag: 'Galeri Antarmuka',
         galleryTitle: 'Tampilan layar & alur produk.',
         galleryDrag: 'Geser atau scroll ke samping',
@@ -1496,6 +1551,111 @@
           'Admin Dispatch & Verification flow with field-officer assignment and Before–After photo proof.'
         ],
         iteration: 'Usability Testing Feedback: Users found uploading photo evidence in Step 2 unintuitive. We restructured Step 1 so Photo/Video Upload appears first—matching real-world behavior when spotting damage on the street.'
+      },
+      jalur: {
+        badge: 'DEFORKAFEST 2026 · Subtema 01',
+        title: 'Jalur — Sistem Prediksi Kelulusan dan Peringatan Dini Akademik',
+        role: 'UI/UX Designer',
+        timeline: 'DEFORKAFEST 2026 · Subtema 01',
+        tools: 'Google Forms, Figma, Canva, Google Docs',
+        screens: [
+          {label:'01 · Jalur',desc:'Peta jalan studimu',image:'./images/jalur/Android%20Large%20-%2012.png'},
+          {label:'02 · Beranda',desc:'Kenali Progresmu, Rencanakan Kelulusanmu!',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%202.png'},
+          {label:'03 · Mentoring — Dosen Wali',desc:'Temukan bimbingan yang tepat untuk perjalanan studimu.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%203.png'},
+          {label:'04 · Mentoring — Mentor',desc:'Temukan bimbingan yang tepat untuk perjalanan studimu.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%204.png'},
+          {label:'05 · Profile',desc:'Berikut data profile kamu',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%206.png'},
+          {label:'06 · Peta Jalan',desc:'Lacak progres studimu dan rencanakan langkah menuju kelulusan',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%207.png'},
+          {label:'07 · Prediksi',desc:'Bandingkan pilihan rencana studi',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2012.png'},
+          {label:'08 · Pahami Progress Studimu',desc:'Lihat SKS, nilai, dan mata kuliah yang perlu dilengkapi, lalu bandingkan skenario rencana studimu.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2018.png'},
+          {label:'09 · Kamu tidak Sendirian',desc:'Dosen wali, kakak tingkat, dan kelompok belajar siap mendampingi.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2019.png'},
+          {label:'10 · Jelajahi',desc:'Kenali fitur untuk merencanakan kelulusanmu',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2021.png'},
+          {label:'11 · Selamat datang di Jalur',desc:'Pantau progres studi, pahami perkiraan kelulusan, dan rencanakan langkah berikutnya dengan tenang.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2042.png'},
+          {label:'12 · Masuk',desc:'Gunakan email kampusmu untuk melanjutkan ke Jalur.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2047.png'},
+          {label:'13 · Profile',desc:'Data profile kamu',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2048.png'}
+        ],
+        prototypeLink: 'https://www.figma.com/design/0Y8ux4TbjM5LnwjkhQgZaG/Jalur?node-id=0-1&t=0tT8HOUsOjaJwkjT-1',
+        prototypeLabel: 'Buka Prototipe',
+        objective: 'Help students understand their academic standing early, see graduation estimates and their causes, compare study plans, receive supportive early warnings, and control who can see their academic data.',
+        problem: 'Students may only notice delayed progress late in their studies. Grades, credits, and course prerequisites can be spread across different places; warnings may show a label or number without explaining what to do; and students may worry about who sees their academic data.',
+        research: [
+          '47.4% of survey respondents monitored their study progress only at the end of each semester, while 21.1% said they almost never monitored it.',
+          '57.9% learned about academic gaps while preparing for the next semester’s KRS; 31% learned after grades were published.',
+          '89.5% wanted to be the first to know if their expected graduation time shifted. Graduation-date estimates and a semester roadmap were each requested by 100% of respondents; 86% requested study-plan comparisons and 81% wanted explanations for warnings.'
+        ],
+        solution: [
+          'A graduation estimate and early warning explain the student’s academic situation and the reasons behind it.',
+          'A semester-by-semester study roadmap shows progress, completed credits, grades, and courses that need attention.',
+          'Prediction and Catch-up screens compare study plans before and after, with assumptions shown alongside the estimate.',
+          'Mentoring offers academic-advisor, senior-student, and study-group support.',
+          'Students control data sharing, can review access records, and can remove their academic data.',
+          'An AI assistant answers questions about progress, warnings, catch-up steps, and consultation.'
+        ],
+        process: [
+          'The document names Design Thinking as the methodology and reports a Google Forms survey about study-progress habits, academic concerns, and app needs.',
+          'The design includes a user persona, primary and supporting user flows, and a consistent UI and design system.',
+          'It presents high-fidelity student screens and reports usability-test feedback that led to a “Lihat Cara Mengejar” action with warning explanations and recommended next steps.'
+        ],
+        deliverables: [
+          {label:'Jalur Figma Design',url:'https://www.figma.com/design/0Y8ux4TbjM5LnwjkhQgZaG/Jalur?node-id=0-1&t=0tT8HOUsOjaJwkjT-1'}
+        ],
+        iteration: 'Usability-test feedback asked what to do when a warning appeared. The design added “Lihat Cara Mengejar” with an explanation of the warning and recommended steps, including courses that need to be repeated.',
+        impact: 'Jalur is presented as a design proposal and interactive prototype. The document says its displayed data and numbers are examples, and the graduation-probability estimate has not been validated against real graduation data.',
+        outcomeLabel: 'Outcome & limitations'
+      },
+      labuh: {
+        badge: 'UI/UX Design Competition · TECHCOMFEST 2027',
+        title: 'Labuh — Digital Companion for Physical and Mental Well-being',
+        role: 'Team Lead & UI/UX Designer (Tim Kami)',
+        timeline: 'December 2026 · Politeknik Negeri Semarang',
+        tools: 'Figma, FigJam, Google Forms, Google Sheets, Google Docs',
+        prototypeLabel: 'Open Figma Prototype',
+        prototypeLink: 'https://www.figma.com/design/SWiZiMYTTx5k6Gei6sYbHR/Labuh?node-id=4-5&t=XutYYap7Vpk5Pgig-1',
+        objective: 'Design a mobile companion that helps people with busy routines care for physical and mental well-being through practical daily check-ins, adaptive guidance, and private social support.',
+        problem: 'People with busy schedules often sleep too little, forget meals and water, and struggle to begin exercise or recognize stress. Health apps can split these needs across products and rely on repetitive manual tracking, while emotional information needs careful privacy controls.',
+        research: [
+          'The team surveyed 23 prospective users through Google Forms on 9–11 December 2026. 87.0% slept fewer than seven hours per night; among 22 answers, 77.3% reported stress at 3/5 or higher, and 68.2% often forgot to eat or drink regularly.',
+          'The three most requested features were reminders and daily goals (69.6%), guided exercise (60.9%), and quick food and water tracking (52.2%). 78.3% were comfortable sharing emotional information only with people they chose.',
+          'The team reviewed six related health and well-being apps, then mapped the Rian user journey and grouped eight How Might We questions around the five competition challenges.'
+        ],
+        solution: [
+          'A Hari Ini dashboard brings movement, food, hydration, sleep, mood, and a small daily suggestion into one view. Targets and suggestions can scale down after poor sleep or on a difficult day.',
+          'Quick check-ins and logging support mood, sleep, meals, and water with a few taps; activity and wearable metrics are presented as simulated prototype data.',
+          'Ritme summarizes daily, weekly, and monthly patterns. Lingkar provides opt-in friends, private communities, and a Teman Cerita contact without sharing detailed health records.',
+          'Panduan combines short exercise and breathing sessions, well-being content, and scheduled professional consultations. The prototype payment flow is simulated.'
+        ],
+        screens: [
+          {label:'01 · Welcome to Labuh',desc:'An onboarding screen introducing Labuh as a daily companion for physical and mental well-being.',image:'./images/labuh/welcome.png'},
+          {label:'02 · Meet Labuh',desc:'A short tour of the key sections available from the Hari Ini home screen.',image:'./images/labuh/onboarding-tour.png'},
+          {label:'03 · Sign In',desc:'Sign in with an email address and password, or continue with Google or Apple.',image:'./images/labuh/login.png'},
+          {label:'04 · Mood Check-in',desc:'Choose a mood from Very difficult to Relieved. This example selects Neutral.',image:'./images/labuh/check-in-mood.png'},
+          {label:'05 · Sleep Check-in',desc:'After a difficult day, record sleep quality. This example selects Fairly restful.',image:'./images/labuh/check-in-sleep.png'},
+          {label:'06 · Hari Ini Home',desc:'A daily view of mood, sleep, goals, a breathing exercise, and quick food and water logs.',image:'./images/labuh/home-hard-day.png'},
+          {label:'07 · Summary',desc:'A snapshot of movement, exercise, standing time, steps, distance, heart rate, and blood oxygen.',image:'./images/labuh/summary.png'},
+          {label:'08 · Daily Rhythm',desc:'Daily notes and summaries for mood, sleep, meals, and water.',image:'./images/labuh/rhythm-daily.png'},
+          {label:'09 · Weekly Rhythm',desc:'Weekly sleep and water charts with meal tracking.',image:'./images/labuh/rhythm-weekly.png'},
+          {label:'10 · Monthly Rhythm',desc:'A monthly calendar summarizing sleep, water intake, and meals.',image:'./images/labuh/rhythm-monthly.png'},
+          {label:'11 · Record Sleep',desc:'Set up bedtime options for a gentle alarm, quiet mode, and sleep audio.',image:'./images/labuh/sleep-setup.png'},
+          {label:'12 · Sleep Recorded',desc:'A confirmation showing the recorded sleep duration and time.',image:'./images/labuh/sleep-saved.png'},
+          {label:'13 · Sleep Mode',desc:'A dark sleep screen with the gentle alarm and quiet mode active.',image:'./images/labuh/sleep-mode.png'},
+          {label:'14 · Meal Logging',desc:'Labuh identifies a meal, estimates its portion, and prepares the log.',image:'./images/labuh/meal-scan.png'},
+          {label:'15 · Notifications',desc:'Reminders for sleep, water, breathing, activity, and consultations.',image:'./images/labuh/notifications.png'},
+          {label:'16 · My Profile',desc:'Account settings, preferences, help, Labuh information, and sign-out.',image:'./images/labuh/profile.png'}
+        ],
+        process: [
+          'Design Thinking — Empathize: surveyed 23 prospective users and reviewed six related apps to understand sleep, stress, tracking, exercise, and privacy needs.',
+          'Define and ideate: developed primary and secondary personas, a user journey map, and eight How Might We questions connected to the competition brief.',
+          'Design: mapped the information architecture and four primary user flows, then created low-fidelity wireframes and a warm visual system for the high-fidelity Figma prototype.',
+          'Test: six participants tried four task scenarios and completed a System Usability Scale questionnaire. 23 of 24 task attempts were reported as easy; the average SUS score was 70.8.'
+        ],
+        deliverables: [
+          {label:'Figma design and interactive prototype',url:'https://www.figma.com/design/SWiZiMYTTx5k6Gei6sYbHR/Labuh?node-id=4-5&t=XutYYap7Vpk5Pgig-1'},
+          {label:'User Journey Map and How Might We board',url:'https://www.figma.com/board/oK3qGUbwgMqAuYk3s9eWEf/How-Might-We?node-id=4-78&t=6guPIHt1stv35lqj-1'},
+          {label:'User Flow board',url:'https://www.figma.com/board/Eb79FJ3R7mIYJllEAqtxUy/User-flow?node-id=6-440&t=yds0tJSaJ6hjwsEZ-1'},
+        ],
+        team: 'I led the two-person Tim Kami team as team lead and UI/UX designer.',
+        iteration: 'Testing showed that one participant was unsure while recording mood, and participants interpreted consultation duration differently. The proposal identifies clearer first-use orientation and consultation-duration information as areas to improve.',
+        impact: 'Labuh is a competition concept and interactive prototype, not a live health service. Wearable synchronization and sample health values are simulated, consultation payment is simulated, and long-term effects on users’ habits have not been measured. The usability study involved six participants and relied on self-reported task completion.',
+        outcomeLabel: 'Outcome & limitations'
       },
       trashgo: {
         badge: 'National UI/UX Competition · UINIC 8.0 (2026)',
@@ -1722,6 +1882,107 @@
           'Alur penugasan dan verifikasi petugas dengan bukti foto sebelum dan sesudah.'
         ],
         iteration: 'Pengujian menunjukkan pengguna kesulitan menemukan unggah bukti pada langkah kedua. Kami memindahkan unggah foto/video ke langkah pertama agar sesuai dengan kebiasaan warga saat menemukan kerusakan.'
+      },
+      jalur: {
+        badge: 'DEFORKAFEST 2026 · Subtema 01',
+        title: 'Jalur — Sistem Prediksi Kelulusan dan Peringatan Dini Akademik',
+        role: 'Desainer UI/UX',
+        timeline: 'DEFORKAFEST 2026 · Subtema 01',
+        tools: 'Google Forms, Figma, Canva, Google Docs',
+        prototypeLabel: 'Buka Prototipe',
+        objective: 'Membantu mahasiswa memahami kondisi akademiknya sejak dini, melihat perkiraan kelulusan dan faktor yang memengaruhinya, membandingkan rencana studi, menerima peringatan dini yang suportif, serta mengatur siapa yang dapat melihat data akademik mereka.',
+        problem: 'Mahasiswa dapat terlambat menyadari kemajuan studi yang tertinggal. Nilai, SKS, dan prasyarat mata kuliah tersebar di berbagai tempat; peringatan kadang hanya menampilkan label atau angka tanpa menjelaskan langkah berikutnya; mahasiswa juga dapat khawatir tentang siapa yang bisa melihat data akademik mereka.',
+        research: [
+          'Sebanyak 47,4% responden survei memantau kemajuan studi hanya pada akhir semester, sedangkan 21,1% hampir tidak pernah memantaunya.',
+          'Sebanyak 57,9% mengetahui adanya kekurangan akademik saat menyiapkan KRS semester berikutnya; 31% baru mengetahuinya setelah nilai diumumkan.',
+          'Sebanyak 89,5% ingin menjadi pihak pertama yang mengetahui perubahan perkiraan waktu kelulusan. Perkiraan tanggal kelulusan dan peta jalan semester diminta oleh 100% responden; 86% meminta perbandingan rencana studi dan 81% menginginkan penjelasan peringatan.'
+        ],
+        solution: [
+          'Perkiraan kelulusan dan peringatan dini menjelaskan kondisi akademik mahasiswa beserta penyebabnya.',
+          'Peta jalan studi per semester menampilkan progres, SKS yang telah ditempuh, nilai, dan mata kuliah yang perlu diperhatikan.',
+          'Halaman Prediksi dan Cara Mengejar membandingkan rencana studi sebelum dan sesudah perubahan, dengan asumsi yang ditampilkan bersama estimasi.',
+          'Mentoring menyediakan dukungan dari dosen wali, kakak tingkat, dan kelompok belajar.',
+          'Mahasiswa mengatur pembagian data, meninjau catatan akses, dan dapat menghapus data akademiknya.',
+          'Asisten AI menjawab pertanyaan tentang progres, peringatan, langkah mengejar ketertinggalan, dan konsultasi.'
+        ],
+        process: [
+          'Dokumen menetapkan Design Thinking sebagai metodologi dan melaporkan survei Google Forms tentang kebiasaan memantau progres studi, kekhawatiran akademik, serta kebutuhan aplikasi.',
+          'Perancangan mencakup user persona, alur utama dan pendukung, serta UI dan design system yang konsisten.',
+          'Dokumen menampilkan layar high-fidelity dan masukan usability testing yang menghasilkan tombol “Lihat Cara Mengejar”, penjelasan peringatan, serta rekomendasi langkah berikutnya.'
+        ],
+        deliverables: [{label:'Desain Jalur di Figma',url:'https://www.figma.com/design/0Y8ux4TbjM5LnwjkhQgZaG/Jalur?node-id=0-1&t=0tT8HOUsOjaJwkjT-1'}],
+        iteration: 'Masukan usability testing menanyakan langkah yang perlu dilakukan saat peringatan muncul. Desain kemudian menambahkan “Lihat Cara Mengejar” yang menjelaskan peringatan dan memberi rekomendasi tindakan, termasuk mata kuliah yang perlu diulang.',
+        impact: 'Jalur disajikan sebagai dokumen rancangan dan prototype interaktif. Dokumen menyebut data yang tampil merupakan contoh; estimasi peluang kelulusan belum divalidasi dengan data kelulusan nyata.',
+        outcomeLabel: 'Hasil dan batasan',
+        screens: [
+          {label:'01 · Jalur',desc:'Peta jalan studimu.',image:'./images/jalur/Android%20Large%20-%2012.png'},
+          {label:'02 · Beranda',desc:'Kenali progresmu dan rencanakan kelulusanmu.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%202.png'},
+          {label:'03 · Mentoring — Dosen Wali',desc:'Temukan bimbingan yang tepat untuk perjalanan studimu.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%203.png'},
+          {label:'04 · Mentoring — Mentor',desc:'Temukan mentor yang sesuai dengan kebutuhan studimu.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%204.png'},
+          {label:'05 · Profil',desc:'Lihat data profil mahasiswa.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%206.png'},
+          {label:'06 · Peta Jalan',desc:'Lacak progres studi dan rencanakan langkah menuju kelulusan.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%207.png'},
+          {label:'07 · Prediksi',desc:'Bandingkan pilihan rencana studi.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2012.png'},
+          {label:'08 · Pahami Progres Studimu',desc:'Lihat SKS, nilai, mata kuliah yang perlu dilengkapi, dan skenario rencana studi.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2018.png'},
+          {label:'09 · Kamu Tidak Sendirian',desc:'Dosen wali, kakak tingkat, dan kelompok belajar siap mendampingi.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2019.png'},
+          {label:'10 · Jelajahi',desc:'Kenali fitur untuk merencanakan kelulusanmu.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2021.png'},
+          {label:'11 · Selamat Datang di Jalur',desc:'Pantau progres studi, pahami perkiraan kelulusan, dan rencanakan langkah berikutnya dengan tenang.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2042.png'},
+          {label:'12 · Masuk',desc:'Gunakan email kampusmu untuk melanjutkan ke Jalur.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2047.png'},
+          {label:'13 · Profil',desc:'Lihat data profilmu.',image:'./images/jalur/iPhone%2014%20%26%2015%20Pro%20-%2048.png'}
+        ]
+      },
+      labuh: {
+        badge: 'Kompetisi Desain UI/UX · TECHCOMFEST 2027',
+        title: 'Labuh — Aplikasi Pendamping untuk Kesehatan Fisik dan Mental',
+        role: 'Ketua Tim & Perancang UI/UX (Tim Kami)',
+        timeline: 'Desember 2026 · Politeknik Negeri Semarang',
+        tools: 'Figma, FigJam, Google Forms, Google Sheets, Google Docs',
+        prototypeLabel: 'Buka Prototype Figma',
+        objective: 'Merancang aplikasi pendamping mobile yang membantu orang dengan rutinitas padat menjaga kesehatan fisik dan mental melalui check-in harian yang praktis, panduan adaptif, dan dukungan sosial yang privat.',
+        problem: 'Orang dengan jadwal padat sering kurang tidur, lupa makan dan minum, serta kesulitan memulai olahraga atau menyadari stres. Kebutuhan tersebut kerap tersebar di beberapa aplikasi yang meminta pencatatan berulang, sementara informasi emosional perlu dilindungi dengan pengaturan privasi yang jelas.',
+        research: [
+          'Tim menyurvei 23 calon pengguna melalui Google Forms pada 9–11 Desember 2026. Sebanyak 87,0% tidur kurang dari tujuh jam per malam. Dari 22 jawaban, 77,3% melaporkan tingkat stres 3/5 atau lebih, dan 68,2% sering lupa makan atau minum secara teratur.',
+          'Fitur yang paling banyak diminta adalah pengingat dan target harian (69,6%), panduan olahraga (60,9%), serta pencatatan makan dan minum yang cepat (52,2%). Sebanyak 78,3% hanya nyaman membagikan informasi emosional kepada orang yang mereka pilih.',
+          'Tim meninjau enam aplikasi kesehatan dan kesejahteraan sejenis, memetakan perjalanan pengguna Rian, lalu mengelompokkan delapan pertanyaan How Might We berdasarkan lima tantangan kompetisi.'
+        ],
+        solution: [
+          'Dashboard Hari Ini menggabungkan gerak, makan, minum, tidur, suasana hati, dan satu saran harian. Target dan saran dapat disesuaikan ketika pengguna kurang tidur atau sedang menjalani hari yang berat.',
+          'Check-in dan pencatatan cepat membantu pengguna mencatat suasana hati, tidur, makan, dan minum dalam beberapa ketukan. Metrik aktivitas dan wearable yang tampil pada prototype merupakan data simulasi.',
+          'Ritme merangkum pola harian, mingguan, dan bulanan. Lingkar menyediakan teman pilihan, komunitas privat, dan kontak Teman Cerita tanpa membagikan catatan kesehatan secara terperinci.',
+          'Panduan menggabungkan olahraga singkat, latihan napas, konten kesejahteraan, dan konsultasi profesional terjadwal. Alur pembayaran konsultasi pada prototype masih berupa simulasi.'
+        ],
+        process: [
+          'Empathize: menyurvei 23 calon pengguna dan meninjau enam aplikasi sejenis untuk memahami kebutuhan terkait tidur, stres, pencatatan kesehatan, olahraga, dan privasi.',
+          'Define dan ideate: menyusun persona utama dan sekunder, user journey map, serta delapan pertanyaan How Might We yang mengacu pada brief kompetisi.',
+          'Design: memetakan information architecture dan empat alur utama, lalu membuat wireframe low-fidelity dan sistem visual hangat untuk prototype high-fidelity di Figma.',
+          'Test: enam partisipan mencoba empat skenario tugas dan mengisi kuesioner System Usability Scale. Sebanyak 23 dari 24 percobaan tugas dilaporkan mudah diselesaikan; skor SUS rata-rata adalah 70,8.'
+        ],
+        deliverables: [
+          {label:'Desain Figma dan prototype interaktif',url:'https://www.figma.com/design/SWiZiMYTTx5k6Gei6sYbHR/Labuh?node-id=4-5&t=XutYYap7Vpk5Pgig-1'},
+          {label:'User Journey Map dan papan How Might We',url:'https://www.figma.com/board/oK3qGUbwgMqAuYk3s9eWEf/How-Might-We?node-id=4-78&t=6guPIHt1stv35lqj-1'},
+          {label:'Papan User Flow',url:'https://www.figma.com/board/Eb79FJ3R7mIYJllEAqtxUy/User-flow?node-id=6-440&t=yds0tJSaJ6hjwsEZ-1'}
+        ],
+        team: 'Saya memimpin tim beranggotakan dua orang, Tim Kami, sebagai ketua tim dan perancang UI/UX.',
+        iteration: 'Pengujian menunjukkan satu partisipan sempat bingung saat mencatat suasana hati, sementara pemahaman partisipan tentang durasi konsultasi berbeda-beda. Proposal mengidentifikasi panduan awal penggunaan dan keterangan durasi konsultasi sebagai bagian yang perlu diperjelas.',
+        impact: 'Labuh merupakan konsep kompetisi dan prototype interaktif, bukan layanan kesehatan yang sudah beroperasi. Sinkronisasi wearable, contoh data kesehatan, dan pembayaran konsultasi masih berupa simulasi. Dampak jangka panjang terhadap kebiasaan pengguna belum diukur. Uji usability melibatkan enam partisipan dan mengandalkan laporan mandiri tentang penyelesaian tugas.',
+        outcomeLabel: 'Hasil dan batasan',
+        screens: [
+          {label:'01 · Selamat Datang di Labuh',desc:'Layar onboarding yang memperkenalkan Labuh sebagai teman harian untuk menjaga kesehatan fisik dan mental.',image:'./images/labuh/welcome.png'},
+          {label:'02 · Kenalan dengan Labuh',desc:'Tur singkat untuk mengenal bagian-bagian utama Labuh dari halaman Hari Ini.',image:'./images/labuh/onboarding-tour.png'},
+          {label:'03 · Masuk',desc:'Masuk menggunakan email dan kata sandi, atau lanjutkan dengan Google maupun Apple.',image:'./images/labuh/login.png'},
+          {label:'04 · Check-in Suasana Hati',desc:'Pilih suasana hati dari Sangat berat hingga Lega. Pada contoh ini, yang dipilih adalah Biasa.',image:'./images/labuh/check-in-mood.png'},
+          {label:'05 · Check-in Tidur',desc:'Catat kualitas tidur setelah menjalani hari yang berat. Pada contoh ini, yang dipilih adalah Cukup nyenyak.',image:'./images/labuh/check-in-sleep.png'},
+          {label:'06 · Beranda Hari Ini',desc:'Ringkasan suasana hati, tidur, target harian, latihan napas, serta pencatatan makan dan minum.',image:'./images/labuh/home-hard-day.png'},
+          {label:'07 · Ringkasan',desc:'Ringkasan gerak, olahraga, durasi berdiri, langkah, jarak, detak jantung, dan oksigen darah.',image:'./images/labuh/summary.png'},
+          {label:'08 · Ritme Harian',desc:'Catatan dan ringkasan harian untuk suasana hati, tidur, makan, dan minum.',image:'./images/labuh/rhythm-daily.png'},
+          {label:'09 · Ritme Mingguan',desc:'Grafik tidur dan minum serta catatan makan selama satu minggu.',image:'./images/labuh/rhythm-weekly.png'},
+          {label:'10 · Ritme Bulanan',desc:'Kalender bulanan yang merangkum pola tidur, konsumsi air, dan makan.',image:'./images/labuh/rhythm-monthly.png'},
+          {label:'11 · Catat Tidur',desc:'Atur alarm lembut, mode hening, dan suara pengantar tidur sebelum beristirahat.',image:'./images/labuh/sleep-setup.png'},
+          {label:'12 · Tidur Tercatat',desc:'Konfirmasi durasi dan waktu tidur yang berhasil dicatat.',image:'./images/labuh/sleep-saved.png'},
+          {label:'13 · Mode Tidur',desc:'Layar gelap saat tidur dengan alarm lembut dan mode hening aktif.',image:'./images/labuh/sleep-mode.png'},
+          {label:'14 · Catat Makan',desc:'Labuh mengenali makanan, memperkirakan porsinya, lalu menyiapkan catatan.',image:'./images/labuh/meal-scan.png'},
+          {label:'15 · Notifikasi',desc:'Pengingat waktu tidur, minum air, latihan napas, aktivitas, dan konsultasi.',image:'./images/labuh/notifications.png'},
+          {label:'16 · Profil Saya',desc:'Pengaturan akun, preferensi, bantuan, informasi Labuh, dan keluar akun.',image:'./images/labuh/profile.png'}
+        ]
       },
       trashgo: {
         badge: 'Kompetisi UI/UX Nasional · UINIC 8.0 (2026)', title: 'TrashGo — Pelacakan Sampah & Armada Real-Time', sourceCategory: 'Smart Waste · UINIC 8.0', category: 'Pengelolaan Sampah Cerdas · UINIC 8.0',
@@ -2081,10 +2342,10 @@
         </div>
       `;
 
-      const protoButton = data.deliverables ? '' : prototypeUrl
+      const protoButton = prototypeUrl
         ? `<div class="pt-2 flex flex-wrap items-center gap-3">
             <a href="${escapeHtml(prototypeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-terracotta text-ivory hover:bg-cocoa transition-colors px-6 py-3.5 rounded-full text-xs uppercase tracking-wider font-semibold shadow-warm-sm">
-              <span>${TRANSLATIONS[currentLang].openPrototype}</span>
+              <span>${data.prototypeLabel || TRANSLATIONS[currentLang].openPrototype}</span>
               <span>↗</span>
             </a>
           </div>`
@@ -2131,7 +2392,7 @@
         ${data.team ? `<div class="space-y-2"><h4 class="font-display text-lg font-bold text-ink">${currentLang === 'id' ? 'Kolaborasi' : 'Collaboration'}</h4><p class="text-clay">${data.team}</p></div>` : ''}
 
         <div class="p-5 rounded-2xl bg-cocoa text-ivory space-y-1.5">
-          <span class="text-[11px] uppercase tracking-wider text-rose font-semibold">${TRANSLATIONS[currentLang].outcomeLabel}</span>
+          <span class="text-[11px] uppercase tracking-wider text-rose font-semibold">${data.outcomeLabel || TRANSLATIONS[currentLang].outcomeLabel}</span>
           <p class="text-sm text-blush/90">${data.iteration}</p>
         </div>
         ${data.impact ? `<div class="space-y-2"><h4 class="font-display text-lg font-bold text-ink">${currentLang === 'id' ? 'Hasil dan dampak' : 'Outcome and impact'}</h4><p class="text-clay">${data.impact}</p></div>` : ''}
